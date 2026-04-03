@@ -47,5 +47,19 @@ return {
         vim.cmd 'Neotree show'
       end),
     })
+    vim.api.nvim_create_autocmd('BufEnter', {
+      nested = true,
+      callback = function()
+        for _, win in ipairs(vim.api.nvim_list_wins()) do
+          if vim.api.nvim_win_get_config(win).relative == '' then
+            local buf = vim.api.nvim_win_get_buf(win)
+            if vim.bo[buf].buflisted and vim.bo[buf].filetype ~= 'neo-tree' then
+              return
+            end
+          end
+        end
+        vim.cmd 'qa'
+      end,
+    })
   end,
 }
