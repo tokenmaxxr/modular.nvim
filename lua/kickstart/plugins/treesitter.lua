@@ -8,7 +8,7 @@ return {
       require('nvim-treesitter').setup {}
 
       -- Install parsers (downloads if missing, skips already-installed ones)
-      local parsers = { 'bash', 'c', 'diff', 'dockerfile', 'html', 'java', 'javascript', 'kotlin', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'python', 'query', 'rust', 'swift', 'typescript', 'vim', 'vimdoc' }
+      local parsers = { 'bash', 'c', 'diff', 'dockerfile', 'html', 'java', 'javascript', 'kotlin', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'python', 'query', 'rust', 'sql', 'swift', 'typescript', 'vim', 'vimdoc' }
       local ts = require 'nvim-treesitter'
       for _, parser in ipairs(parsers) do
         ts.install(parser)
