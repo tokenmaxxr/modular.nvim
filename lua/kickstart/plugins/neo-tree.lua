@@ -44,7 +44,11 @@ return {
     }
     vim.api.nvim_create_autocmd('VimEnter', {
       callback = vim.schedule_wrap(function()
-        vim.cmd 'Neotree show'
+        local bufname = vim.api.nvim_buf_get_name(0)
+        local cwd = vim.fn.getcwd()
+        if bufname == '' or vim.startswith(bufname, cwd) then
+          vim.cmd 'Neotree show'
+        end
       end),
     })
     vim.api.nvim_create_autocmd('BufEnter', {
