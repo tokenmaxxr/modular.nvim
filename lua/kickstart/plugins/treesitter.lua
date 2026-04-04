@@ -14,9 +14,11 @@ local parsers = {
   'c',
   'diff',
   'dockerfile',
+  'groovy',
   'html',
   'java',
   'javascript',
+  'json',
   'kotlin',
   'lua',
   'luadoc',
@@ -27,9 +29,12 @@ local parsers = {
   'rust',
   'sql',
   'swift',
+  'toml',
   'typescript',
   'vim',
   'vimdoc',
+  'xml',
+  'yaml',
 }
 local startup_install = require('nvim-treesitter').install(parsers)
 
