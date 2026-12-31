@@ -2,7 +2,7 @@ local function gh(repo) return 'https://github.com/' .. repo end
 
 -- `vim.g.neominimap` and 'sidescrolloff' must be set before the plugin loads.
 
--- The following options are recommended when layout == "float"
+-- Recommended for the float layout (unused; see layout below)
 -- vim.opt.wrap = false
 vim.opt.sidescrolloff = 36 -- Set a large value
 
@@ -10,16 +10,12 @@ vim.opt.sidescrolloff = 36 -- Set a large value
 ---@type Neominimap.UserConfig
 vim.g.neominimap = {
   auto_enable = true,
-  -- layout = 'split', -- Use split instead of float
-  -- split = {
-  --   minimap_width = 15, ---@type integer
-  --   fix_width = false, ---@type boolean
-  --   close_if_last_window = true, ---@type boolean
-  --   persist = true, ---@type boolean
-  -- },
-  float = {
+  -- Split, not float: a float overlays the window, so wrapped text runs under the minimap
+  layout = 'split',
+  split = {
     minimap_width = 10, ---@type integer
-    persist = false, ---@type boolean -- Disable minimap when window is closed (autoclose)
+    fix_width = true, ---@type boolean
+    close_if_last_window = true, ---@type boolean -- Close nvim's last window cleanly instead of leaving the minimap alone
   },
   click = {
     -- Enable mouse click on the minimap

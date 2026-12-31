@@ -10,5 +10,10 @@ vim.pack.add { gh 'christoomey/vim-tmux-navigator' }
 vim.keymap.set('n', '<c-h>', '<cmd>TmuxNavigateLeft<cr>')
 vim.keymap.set('n', '<c-j>', '<cmd>TmuxNavigateDown<cr>')
 vim.keymap.set('n', '<c-k>', '<cmd>TmuxNavigateUp<cr>')
-vim.keymap.set('n', '<c-l>', '<cmd>TmuxNavigateRight<cr>')
+-- Treat the minimap split as the right edge: skip it and go to the next tmux pane
+vim.keymap.set('n', '<c-l>', function()
+  local right = vim.fn.win_getid(vim.fn.winnr 'l')
+  if vim.bo[vim.api.nvim_win_get_buf(right)].filetype ~= 'neominimap' then return vim.cmd 'TmuxNavigateRight' end
+  if vim.env.TMUX then vim.fn.system { 'tmux', 'select-pane', '-R' } end
+end, { desc = 'Move focus to the right window, skipping the minimap' })
 vim.keymap.set('n', '<c-\\>', '<cmd>TmuxNavigatePrevious<cr>')
