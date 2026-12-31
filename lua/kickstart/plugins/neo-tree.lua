@@ -22,6 +22,18 @@ require('neo-tree').setup {
     window = {
       mappings = {
         ['\\'] = 'close_window',
+        -- Focus the tab that already has the file, or open it in a new one.
+        -- Not neo-tree's own `open_tab_drop`: it replaces the current file instead of opening a tab.
+        ['t'] = function(state)
+          state.commands.revert_preview()
+          local node = state.tree:get_node()
+          local win = node.type == 'file' and vim.fn.win_findbuf(vim.fn.bufadd(node.path))[1]
+          if win then
+            vim.api.nvim_set_current_win(win)
+          else
+            state.commands.open_tabnew(state)
+          end
+        end,
       },
     },
     filtered_items = {
@@ -52,7 +64,8 @@ vim.api.nvim_create_autocmd('VimEnter', {
 })
 vim.api.nvim_create_autocmd('BufEnter', {
   nested = true,
-  callback = function()
+  -- Scheduled: neo-tree lists a file only after switching to it, so checking right away would quit on open.
+  callback = vim.schedule_wrap(function()
     for _, win in ipairs(vim.api.nvim_list_wins()) do
       if vim.api.nvim_win_get_config(win).relative == '' then
         local buf = vim.api.nvim_win_get_buf(win)
@@ -62,5 +75,5 @@ vim.api.nvim_create_autocmd('BufEnter', {
       end
     end
     vim.cmd 'qa'
-  end,
+  end),
 })
