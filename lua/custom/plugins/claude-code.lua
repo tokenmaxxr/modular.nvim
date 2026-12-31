@@ -1,10 +1,8 @@
--- return {
---   'greggh/claude-code.nvim',
---   dependencies = {
---     'nvim-lua/plenary.nvim', -- Required for git operations
---   },
---   config = function()
---     require('claude-code').setup()
---   end,
+-- local function gh(repo) return 'https://github.com/' .. repo end
+--
+-- vim.pack.add {
+--   gh 'nvim-lua/plenary.nvim', -- Required for git operations
+--   gh 'greggh/claude-code.nvim',
 -- }
-return {}
+--
+-- require('claude-code').setup()
