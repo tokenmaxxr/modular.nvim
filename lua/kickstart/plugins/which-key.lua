@@ -1,12 +1,9 @@
-local function gh(repo)
-  return 'https://github.com/' .. repo
-end
+local function gh(repo) return 'https://github.com/' .. repo end
 
 -- Useful plugin to show you pending keybinds.
 vim.pack.add { gh 'folke/which-key.nvim' }
 require('which-key').setup {
-  -- delay between pressing a key and opening which-key (milliseconds)
-  -- this setting is independent of vim.o.timeoutlen
+  -- Delay between pressing a key and opening which-key (milliseconds)
   delay = 0,
   icons = {
     -- set icon mappings to true if you have a Nerd Font
@@ -49,7 +46,7 @@ require('which-key').setup {
   spec = {
     { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
     { '<leader>t', group = '[T]oggle' },
-    { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
+    { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
     { 'gr', group = 'LSP Actions', mode = { 'n' } },
   },
 }

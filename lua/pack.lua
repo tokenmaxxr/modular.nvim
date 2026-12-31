@@ -25,9 +25,7 @@ local function run_build(name, cmd, cwd)
     local stderr = result.stderr or ''
     local stdout = result.stdout or ''
     local output = stderr ~= '' and stderr or stdout
-    if output == '' then
-      output = 'No output from build command.'
-    end
+    if output == '' then output = 'No output from build command.' end
     vim.notify(('Build failed for %s:\n%s'):format(name, output), vim.log.levels.ERROR)
   end
 end
@@ -40,9 +38,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
   callback = function(ev)
     local name = ev.data.spec.name
     local kind = ev.data.kind
-    if kind ~= 'install' and kind ~= 'update' then
-      return
-    end
+    if kind ~= 'install' and kind ~= 'update' then return end
 
     if name == 'telescope-fzf-native.nvim' and vim.fn.executable 'make' == 1 then
       run_build(name, { 'make' }, ev.data.path)
@@ -50,16 +46,12 @@ vim.api.nvim_create_autocmd('PackChanged', {
     end
 
     if name == 'LuaSnip' then
-      if vim.fn.has 'win32' ~= 1 and vim.fn.executable 'make' == 1 then
-        run_build(name, { 'make', 'install_jsregexp' }, ev.data.path)
-      end
+      if vim.fn.has 'win32' ~= 1 and vim.fn.executable 'make' == 1 then run_build(name, { 'make', 'install_jsregexp' }, ev.data.path) end
       return
     end
 
     if name == 'nvim-treesitter' then
-      if not ev.data.active then
-        vim.cmd.packadd 'nvim-treesitter'
-      end
+      if not ev.data.active then vim.cmd.packadd 'nvim-treesitter' end
       vim.cmd 'TSUpdate'
       return
     end
@@ -72,9 +64,7 @@ local M = {}
 --  plugin (e.g. a failed download) doesn't stop the ones after it from loading.
 function M.load(module)
   local ok, err = pcall(require, module)
-  if not ok then
-    vim.notify(('Failed to load %s:\n%s'):format(module, err), vim.log.levels.ERROR)
-  end
+  if not ok then vim.notify(('Failed to load %s:\n%s'):format(module, err), vim.log.levels.ERROR) end
 end
 
 return M

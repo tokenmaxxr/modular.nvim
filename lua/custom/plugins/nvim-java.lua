@@ -1,6 +1,4 @@
-local function gh(repo)
-  return 'https://github.com/' .. repo
-end
+local function gh(repo) return 'https://github.com/' .. repo end
 
 -- [[ Java ]]
 vim.pack.add {
@@ -44,9 +42,7 @@ vim.api.nvim_create_autocmd('FileType', {
 
     -- The Spring Boot server starts from a FileType autocommand that `setup()` has only
     --  just created, so run it for the buffer that triggered this
-    if vim.fn.exists '#spring_boot_ls#FileType' == 1 then
-      vim.cmd.doautoall 'spring_boot_ls FileType'
-    end
+    if vim.fn.exists '#spring_boot_ls#FileType' == 1 then vim.cmd.doautoall 'spring_boot_ls FileType' end
 
     return true -- Set up, so remove this autocommand
   end,

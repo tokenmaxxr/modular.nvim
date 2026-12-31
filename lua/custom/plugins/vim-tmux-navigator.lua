@@ -1,6 +1,4 @@
-local function gh(repo)
-  return 'https://github.com/' .. repo
-end
+local function gh(repo) return 'https://github.com/' .. repo end
 
 -- Only use the keymaps below, not the plugin's own. Its terminal-mode ones (set
 -- inside tmux) are written for Vim and type `:TmuxNavigate...` into the shell in Neovim.

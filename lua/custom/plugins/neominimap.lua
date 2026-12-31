@@ -1,6 +1,4 @@
-local function gh(repo)
-  return 'https://github.com/' .. repo
-end
+local function gh(repo) return 'https://github.com/' .. repo end
 
 -- `vim.g.neominimap` and 'sidescrolloff' must be set before the plugin loads.
 
@@ -21,8 +19,6 @@ vim.g.neominimap = {
   -- },
   float = {
     minimap_width = 10, ---@type integer
-    fix_width = false, ---@type boolean
-    close_if_last_window = true, ---@type boolean
     persist = false, ---@type boolean -- Disable minimap when window is closed (autoclose)
   },
   click = {

@@ -1,6 +1,4 @@
-local function gh(repo)
-  return 'https://github.com/' .. repo
-end
+local function gh(repo) return 'https://github.com/' .. repo end
 
 -- [[ LSP Configuration ]]
 -- Brief aside: **What is LSP?**
@@ -105,9 +103,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     --
     -- This may be unwanted, since they displace some of your code
     if client and client:supports_method('textDocument/inlayHint', event.buf) then
-      map('<leader>th', function()
-        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
-      end, '[T]oggle Inlay [H]ints')
+      map('<leader>th', function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf }) end, '[T]oggle Inlay [H]ints')
     end
   end,
 })
@@ -133,15 +129,13 @@ local servers = {
   -- gopls = {},
   -- pyright = {},
   basedpyright = {},
+  -- tsc = {},
+  --
+  -- Some languages (like rust) have entire language plugins that can be useful:
+  --    https://github.com/mrcjkb/rustaceanvim
+  --
+  -- But for many setups, the LSP (`rust_analyzer`) will work just fine
   -- rust_analyzer = {},
-  -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
-  --
-  -- Some languages (like typescript) have entire language plugins that can be useful:
-  --    https://github.com/pmizio/typescript-tools.nvim
-  --
-  -- But for many setups, the LSP (`ts_ls`) will work just fine
-  -- ts_ls = {},
-  --
 
   lua_ls = {
     -- cmd = { ... },
@@ -187,13 +181,12 @@ require('mason-lspconfig').setup {
 --    :Mason
 --
 -- You can press `g?` for help in this menu.
---
--- You can add other tools here that you want Mason to install
--- for you, so that they are available from within Neovim.
-local ensure_installed = vim.tbl_keys(servers)
+local ensure_installed = vim.tbl_keys(servers or {})
 vim.list_extend(ensure_installed, {
+  -- You can add other tools here that you want Mason to install
   'stylua', -- Used to format Lua code
 })
+
 require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
 for name, server in pairs(servers) do

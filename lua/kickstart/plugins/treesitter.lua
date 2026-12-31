@@ -1,6 +1,4 @@
-local function gh(repo)
-  return 'https://github.com/' .. repo
-end
+local function gh(repo) return 'https://github.com/' .. repo end
 
 -- [[ Configure Treesitter ]]
 --  Used to highlight, edit, and navigate code
@@ -35,30 +33,21 @@ local parsers = {
 }
 local startup_install = require('nvim-treesitter').install(parsers)
 
--- Running installs by language. Asking nvim-treesitter to install a language that is
--- already being installed blocks Neovim, so wait for the running install instead.
+-- Running installs by language, other than the startup one. Asking nvim-treesitter to install
+-- a language that is already being installed, also as a dependency (e.g. `c` for `cpp`), blocks
+-- Neovim, so wait for the running install instead.
 local installing = {}
-for _, parser in ipairs(parsers) do
-  installing[parser] = startup_install
-end
-startup_install:await(function()
-  installing = {}
-end)
 
 ---@param buf integer
 ---@param language string
 local function treesitter_try_attach(buf, language)
   -- Check if the buffer is valid (might not be after install completes)
-  if not vim.api.nvim_buf_is_valid(buf) then
-    return
-  end
+  if not vim.api.nvim_buf_is_valid(buf) then return end
 
   -- Check if a parser exists and load it, then enable syntax highlighting and other treesitter
   -- features. Protected, because a parser that doesn't match its queries raises an error.
   local ok, added = pcall(vim.treesitter.language.add, language)
-  if not ok or not added or not pcall(vim.treesitter.start, buf, language) then
-    return
-  end
+  if not ok or not added or not pcall(vim.treesitter.start, buf, language) then return end
 
   -- Enable treesitter based folds
   -- For more info on folds see `:help folds`
@@ -70,9 +59,7 @@ local function treesitter_try_attach(buf, language)
   local has_indent_query = vim.treesitter.query.get(language, 'indents') ~= nil
 
   -- Enable treesitter based indentation
-  if has_indent_query then
-    vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-  end
+  if has_indent_query then vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
 end
 
 local available_parsers = require('nvim-treesitter').get_available()
@@ -81,9 +68,7 @@ vim.api.nvim_create_autocmd('FileType', {
     local buf, filetype = args.buf, args.match
 
     local language = vim.treesitter.language.get_lang(filetype)
-    if not language then
-      return
-    end
+    if not language then return end
 
     local installed_parsers = require('nvim-treesitter').get_installed 'parsers'
 
@@ -92,10 +77,12 @@ vim.api.nvim_create_autocmd('FileType', {
       treesitter_try_attach(buf, language)
     elseif vim.tbl_contains(available_parsers, language) then
       -- If a parser is available in `nvim-treesitter`, auto-install it and enable it after the installation is done
-      installing[language] = installing[language] or require('nvim-treesitter').install(language)
-      installing[language]:await(function()
-        installing[language] = nil
-        treesitter_try_attach(buf, language)
+      startup_install:await(function()
+        installing[language] = installing[language] or require('nvim-treesitter').install(language)
+        installing[language]:await(function()
+          installing[language] = nil
+          treesitter_try_attach(buf, language)
+        end)
       end)
     else
       -- Try to enable treesitter features in case the parser exists but is not available from `nvim-treesitter`
